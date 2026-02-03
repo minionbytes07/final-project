@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureNet - Threat Detection</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <!-- Header -->
+    <div class="app-header">
+        <div class="header-top">
+            <div class="header-brand">
+                <div class="brand-icon">🛡️</div>
+                <div>
+                    <h1>SecureNet</h1>
+                    <p>Threat Detection</p>
+                </div>
+            </div>
+            <div class="header-status">
+                <div class="status-dot active"></div>
+                <span>Live</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <div class="hero-card">
+                <div class="hero-title">Network Security Status</div>
+                <div class="hero-subtitle">Real-time AI-powered anomaly detection</div>
+                <div class="threat-meter">
+                    <div class="threat-indicator" id="threat-indicator">
+                        <span class="indicator-text">Ready to Scan</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="stats-section">
+            <div class="stat-box">
+                <div class="stat-number" id="normal-count">0</div>
+                <div class="stat-label">Normal</div>
+                <div class="stat-bar">
+                    <div class="stat-bar-fill safe" style="width: 100%"></div>
+                </div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number" id="anomaly-count">0</div>
+                <div class="stat-label">Threats</div>
+                <div class="stat-bar">
+                    <div class="stat-bar-fill danger" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Control Section -->
+        <div class="control-section">
+            <div class="control-box">
+                <div class="control-label">Detection Sensitivity</div>
+                <div class="slider-container">
+                    <input type="range" id="threshold" min="0" max="1" step="0.01" value="0.6" class="modern-slider">
+                    <div class="slider-track"></div>
+                </div>
+                <div class="threshold-info">
+                    <span id="threshold-value">0.6</span>
+                    <span id="sensitivity-label" class="sensitivity-badge">Medium</span>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button id="runBtn" class="scan-button">
+                    <span class="scan-icon">▶</span>
+                    <span class="scan-text">Static Data</span>
+                </button>
+                
+                <button id="captureBtn" class="scan-button capture-btn" title="Requires scapy - sudo may be needed">
+                    <span class="scan-icon">📡</span>
+                    <span class="scan-text">Live Capture</span>
+                </button>
+                
+                <label class="upload-button">
+                    <span class="scan-icon">📤</span>
+                    <span class="scan-text">Upload File</span>
+                    <input type="file" id="fileInput" accept=".csv,.txt" style="display: none;">
+                </label>
+            </div>
+
+            <div class="loading-container" id="loading" style="display: none;">
+                <div class="pulse-loader"></div>
+                <p id="loading-text">Analyzing network...</p>
+            </div>
+        </div>
+
+        <!-- Chart Section -->
+        <div class="chart-section">
+            <div class="section-title">Anomaly Score Pattern</div>
+            <div class="chart-box">
+                <canvas id="anomalyChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div class="results-section">
+            <div class="section-title">Detection Results</div>
+            <div class="results-box">
+                <table id="results" class="results-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Score</th>
+                            <th>Status</th>
+                            <th>Level</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td colspan="4" class="no-data">Run scan to see results</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="app-footer">
+            <p>AI-powered network protection • Real-time threat detection</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
